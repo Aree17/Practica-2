@@ -1,19 +1,36 @@
-# Practica-3
-La practica fue desarrollada en el Framework Vaadin y cuenta con dos partes. La primera se enfoca en comparar el rendimiento de dos metodos de ordenacion, que fueron quick sort y shell sort, demostrando la mayor eficiencia del primero para ordenar arreglos. En la segunda parte se integro un sistema de busqueda por cancion, album, genero y tipo de archivo en las vistas, ademàs de permitir la ordenacion de varios campos de cancion
+# Catálogo de canciones
 
-## Parte 1
+Práctica de Estructura de Datos con dos partes: una comparación de métodos de ordenación y un catálogo web de canciones hecho con **Spring Boot** y **Vaadin**.
 
-1. [Clase Practica](unl-sing/src/main/java/unl/sing/base/controller/Practica.java)
-2. [Lista Enlazada](unl-sing/src/main/java/unl/sing/base/controller/dataStruct/list/LinkedList.java)
-## Parte 2
+## Parte 1: ordenación y estructuras
 
-1. [Modelo Cancion](unl-sing/src/main/java/unl/sing/base/models/Cancion.java)
-2. [Modelo Album](unl-sing/src/main/java/unl/sing/base/models/Album.java)
-3. [Modelo Genero](unl-sing/src/main/java/unl/sing/base/models/Genero.java)
-4. [Modelo TipoArchivoEnum](unl-sing/src/main/java/unl/sing/base/models/TipoArchivoEnum.java)
-5. [DAO Cancion](unl-sing/src/main/java/unl/sing/base/controller/dao/dao_models/DaoCancion.java)
-6. [DAO Album](unl-sing/src/main/java/unl/sing/base/controller/dao/dao_models/DaoAlbum.java)
-3. [DAO Genero](unl-sing/src/main/java/unl/sing/base/controller/dao/dao_models/DaoGenero.java)
-4. [CancionService](unl-sing/src/main/java/unl/sing/base/controller/services/CancionService.java)
-5. [CancionView](unl-sing/src/main/frontend/views/cancion-lista.tsx)
+- [`Ordenacion`](unl-sing/src/main/java/unl/sing/base/controller/Ordenacion.java) implementa y cronometra **quicksort** y **shell sort**. Quicksort ordena un arreglo de 20 000 posiciones y shell sort uno de 200 000, así que sus tiempos no se comparan en igualdad de condiciones.
+- [`Practica`](unl-sing/src/main/java/unl/sing/base/controller/Practica.java) busca los números repetidos de [`data.txt`](unl-sing/data.txt) con arreglos y con una [lista enlazada](unl-sing/src/main/java/unl/sing/base/controller/dataStruct/list/LinkedList.java) propia, y mide cuánto tarda cada opción.
 
+## Parte 2: catálogo
+
+La [vista de canciones](unl-sing/src/main/frontend/views/cancion-lista.tsx) permite:
+
+- registrar canciones con su álbum, género, duración, enlace y tipo de archivo (físico o virtual)
+- buscar por canción, álbum, género o tipo de archivo
+- ordenar la tabla por sus columnas
+
+Los datos se guardan en archivos JSON dentro de [`unl-sing/data`](unl-sing/data).
+
+| Capa | Archivos |
+|---|---|
+| Modelos | [Cancion](unl-sing/src/main/java/unl/sing/base/models/Cancion.java), [Album](unl-sing/src/main/java/unl/sing/base/models/Album.java), [Genero](unl-sing/src/main/java/unl/sing/base/models/Genero.java), [TipoArchivoEnum](unl-sing/src/main/java/unl/sing/base/models/TipoArchivoEnum.java) |
+| Acceso a datos | [DaoCancion](unl-sing/src/main/java/unl/sing/base/controller/dao/dao_models/DaoCancion.java), [DaoAlbum](unl-sing/src/main/java/unl/sing/base/controller/dao/dao_models/DaoAlbum.java), [DaoGenero](unl-sing/src/main/java/unl/sing/base/controller/dao/dao_models/DaoGenero.java) |
+| Servicios | [CancionService](unl-sing/src/main/java/unl/sing/base/controller/services/CancionService.java), [AlbumService](unl-sing/src/main/java/unl/sing/base/controller/services/AlbumService.java) |
+
+## Ejecución
+
+Necesitas un JDK 17.
+
+```bash
+git clone https://github.com/Aree17/Practica-2.git
+cd Practica-2/unl-sing
+./mvnw
+```
+
+En Windows, usa `.\mvnw.cmd` en lugar de `./mvnw`. La aplicación se abre en <http://localhost:8080>.
